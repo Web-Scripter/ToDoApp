@@ -1,0 +1,17 @@
+import React from 'react'
+import CenterTop from './CenterTop'
+import CenterBottomLeft from './CenterBottomLeft'
+import CenterBottomRight from './CenterBottomRight'
+
+const Center = () => {
+  return (
+    <div className='flex flex-col gap-4 py-3 px-5 items-center bg-white text-black h-full rounded-tl-4xl'>
+      <CenterTop/>
+      
+      <CenterBottomLeft/>
+      
+    </div>
+  )
+}
+
+export default Center

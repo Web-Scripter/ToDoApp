@@ -3,7 +3,7 @@ import React from 'react'
 const LightBulb = () => {
   return (
     <div >
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="42" height="42" color="#7f36dc" fill="none" stroke="#7f36dc" stroke-width="2" stroke-linecap="round">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="42" height="42" color="#7f36dc" fill="none" stroke="#7f36dc" stroke-width="1.75" stroke-linecap="round">
     <path d="M6.08938 14.9992C5.71097 14.1486 5.5 13.2023 5.5 12.2051C5.5 8.50154 8.41015 5.49921 12 5.49921C15.5899 5.49921 18.5 8.50154 18.5 12.2051C18.5 13.2023 18.289 14.1486 17.9106 14.9992" />
     <path d="M12 1.99921V2.99921" />
     <path d="M22 11.9992H21" />

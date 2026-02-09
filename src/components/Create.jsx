@@ -3,7 +3,12 @@ import CircleCheck from './CircleCheck'
 import Calender from './Calender'
 import LightBulb from './LightBulb'
 import { ChevronDown } from 'lucide-react'
-const Create = () => {
+import InputArea from './InputArea'
+import CreateTaskBtn from './CreateTaskBtn'
+import { useState } from 'react'
+const Create = ({tasks,setTasks}) => {
+  const [title, setTitle] = useState('')
+  const [desc, setDesc] = useState('')
   return (
     <div className='flex flex-col  relative bg-gray-100 pt-3 text-black gap-4 h-screen   w-full'>
       <div className='font-medium   flex justify-between items-center py-4 px-4'>
@@ -11,10 +16,10 @@ const Create = () => {
         <h2 className='text-xl'>Create Task</h2>
         <CircleCheck />
       </div>
-      <div className='flex flex-col lg:flex-row border-2 lg:justify-between gap-5 py-3 px-5 items-center bg-white text-black h-full rounded-tl-4xl'>
+      <div className='flex flex-col lg:flex-row  lg:justify-between gap-5 py-3 px-5 items-center bg-white text-black h-full rounded-tl-4xl'>
         <Calender />
 
-      <div className='lg:w-1/2 w-full flex flex-col gap-3 '>
+      <div className='lg:w-1/2 w-full  flex flex-col gap-3 '>
 
         <div className='flex flex-col  gap-1 w-full  z-50 relative  '>
 
@@ -67,12 +72,8 @@ const Create = () => {
           </div>
 
         </div>
-        <div className='flex flex-col  gap-2.5 w-full '>
-
-        <input type="text" className='py-2 px-3 border border-gray-400 rounded-md shadow-md' placeholder='Name'/>
-        <textarea name="" id="" className='py-2 px-3 border border-gray-400 rounded-md shadow-md' placeholder='Task Description'></textarea>
-        </div>
-        <button className='w-full bg-purple-800 text-white py-2 text-xl rounded-lg'>Create Task</button>
+        <InputArea setTitle={setTitle} setDesc={setDesc} title={title} desc={desc}/>
+        <CreateTaskBtn setTitle={setTitle} setDesc={setDesc} tasks={tasks} setTasks={setTasks} title={title} desc={desc}/>
       </div>
       </div>
     </div>

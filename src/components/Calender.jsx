@@ -1,30 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { } from 'react'
 
-const Calender = () => {
-    const months = [
-        'January', 'February', 'March', 'April',
-        'May', 'June', 'July', 'August',
-        'September', 'October', 'November', 'December'
-    ];
+const Calender = ({currentDate,currentDateRef,gridRef,currentMonth,dateCellsArr,handleDateSelect,selectedDate}) => {
+     
 
-    const date = new Date()
-    let month = date.getMonth();
-    let year = date.getFullYear()
-    const currentDate = date.getDate();
-    const currentMonth = months[month];
-    const firstWeekDay = new Date(year, month, 1).getDay();
-    const totalDays = new Date(year, month + 1, 0).getDate();
-    const dateCellsArr = []
-    for (let i = 0; i < firstWeekDay; i++) {
-        dateCellsArr.push(' ')
+  
 
-    }
-    for (let i = 1; i <= totalDays; i++) {
-
-        dateCellsArr.push(i);
-    }
-
-
+  
+    
     return (
         <div className='flex flex-col items-center lg:w-1/2 gap-2.5'>
             <div className='bg-black text-white rounded py-2 px-2.5 w-max'>{currentMonth}</div>
@@ -37,13 +19,13 @@ const Calender = () => {
                 <div>Fr</div>
                 <div>Sa</div>
             </div>
-            <div className='grid gap-3 text-lg grid-cols-7 place-items-center  tracking-widest'>
+            <div ref={gridRef} className='grid gap-3 text-lg grid-cols-7 place-items-center  tracking-widest'>
                 {dateCellsArr.map((cell, idx) => {
                     if (cell === ' ') {
                         return <div key={idx}></div>
                     }
                     return (
-                        <div key={idx} className={cell < currentDate ? 'text-gray-400' : 'text-black'}  >{cell}</div>
+                        <div onClick={()=>handleDateSelect(cell,idx)} ref={cell===currentDate?currentDateRef:null} key={idx} className={`cursor-pointer ${cell < currentDate  ? ('text-gray-400 pointer-events-none' ) : 'text-black'} ${cell==currentDate?'bg-black text-white text-sm rounded-full p-1' : null} ${(cell==selectedDate && cell!=currentDate)?'bg-purple-700 text-white text-sm rounded-full p-1':null}`}  >{cell}</div>
                     )
                 })}
 

@@ -5,6 +5,7 @@ import ReturnArrow from './ReturnArrow'
 import ActivityHeader from './ActivityHeader'
 import ActivityList from './ActivityList'
 import PlusIcon from './PlusIcon'
+import { Link } from 'react-router-dom'
 const Activity = () => {
   return (
     <div className='flex flex-col relative bg-white py-2 px-5 text-black gap-4 h-screen   w-full'>
@@ -19,7 +20,7 @@ const Activity = () => {
         <ActivityHeader/>
         <ActivityList/>
         </div>
-        <PlusIcon/>
+        <Link to='/create'><PlusIcon/></Link>
     </div>
   )
 }

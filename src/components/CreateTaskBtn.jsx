@@ -1,18 +1,8 @@
-import React from 'react'
-
-const CreateTaskBtn = ({title,setTitle,setDesc,desc,tasks,setTasks}) => {
-  function createTask(){
-    let task={heading:title,description:desc};
-    let cpyTasks=[...tasks];
-    cpyTasks.push(task);
-    setTasks(cpyTasks);
-    console.log(cpyTasks);
-    setTitle('')
-    setDesc('')
-  }
+const CreateTaskBtn = ({creationText,btnText,createTask}) => {
+  
   return (
 
-        <button onClick={()=>createTask()} className='w-full bg-purple-800 text-white py-2 text-xl rounded-lg'>Create Task</button>
+        <button  onClick={()=>createTask()} className='cursor-pointer active:scale-95 flex justify-center gap-1 items-center shadow-lg w-full bg-purple-800 text-white py-2 text-xl font-medium rounded-lg'>{btnText} {creationText}</button>
 
   )
 }

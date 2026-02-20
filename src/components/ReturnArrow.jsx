@@ -1,11 +1,11 @@
 import { MoveLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const ReturnArrow = () => {
-  
+  const navigate=useNavigate(null)
   return (
     <div>
-     <Link className='cursor-pointer' aria-label='Go back' to='/'> <MoveLeft /></Link>
+      <MoveLeft onClick={()=>navigate(-1)} />
     </div>
   )
 }

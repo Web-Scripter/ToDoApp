@@ -10,7 +10,7 @@ import { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import ActivityData from '../activityData'
 import OptionItem from './OptionItem'
-const Create = ({ tasks, setTasks }) => {
+const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
   const modalRef = useRef(null)
   const gridRef=useRef(null)
   const currentDateRef=useRef(null)
@@ -53,23 +53,24 @@ const Create = ({ tasks, setTasks }) => {
   function handleDateSelect(cell,idx){
         
         const columnCount=window.getComputedStyle(gridRef.current).gridTemplateColumns.split(' ').length ;//or just 7 simply
-        
         // const index=Array.from(gridRef.current.children).indexOf(e.target)
         const col=idx%columnCount;
         setColPosition(col);
         setSelectedDate(cell)
-        console.log(col)
+        // console.log(col)
     }
   function createTask() {
     let taskTitle = title;
     let taskDesc = desc;
     let dateScheduled=selectedDate;
     let day=weekdays[colPosition]
-    console.log(day)
+    // console.log(day)
     if (taskTitle == '' || taskDesc == '') return
     setBtnText('Task Created ')
     setCreationText(<><Sparkle fill='#dadada' size={20} /><Sparkle fill='#dadada' size={24} /></>)
-    let task = { heading: taskTitle, description: taskDesc ,dateSelected:dateScheduled,dayName:day};
+    let task = { heading: taskTitle, description: taskDesc ,dateSelected:dateScheduled,dayName:day,deleted:false,checked:false,activity:selectedOption};
+    let activityToUpdate=ActivityData.find(elem=>elem.heading==selectedOption)
+    activityToUpdate.tasks++;
     let cpyTasks = [...tasks];
     cpyTasks.push(task);
     setTasks(cpyTasks);
@@ -123,7 +124,7 @@ const Create = ({ tasks, setTasks }) => {
 
               <div className='flex gap-4 items-center'>
                 <LightBulb />
-                <h3 className='text-2xl'>Idea</h3>
+                <h3 className='text-2xl'>{selectedOption}</h3>
               </div>
               <ChevronDown size={32} color="#7f36dc" />
             </div>
@@ -131,7 +132,7 @@ const Create = ({ tasks, setTasks }) => {
             <div id='customModalDiv' ref={modalRef} className=' hidden flex-col gap-1.5 bg-white/90 backdrop-blur-md border border-gray-200  rounded-xl  z-20 opacity-0  absolute w-full shadow-[0_10px_30px_rgba(0,0,0,0.12)] self-center top-full mt-2 max-h-[27vh]  overflow-auto'>
 
               {ActivityData.map((elem, idx) => (
-                <OptionItem key={idx} elem={elem} />
+                <OptionItem setSelectedOption={setSelectedOption} key={idx} elem={elem} />
               ))}
 
             </div>

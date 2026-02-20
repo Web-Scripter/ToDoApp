@@ -4,3 +4,13 @@
     display: none;
 }
 
+input[type="checkbox"] {
+  accent-color: #7f36dc; /* Sets the color to green */
+}
+
+input[type="checkbox"]::before{
+    transform: scale(1.2);
+}
+input[type="checkbox"]:checked {
+  transform: scale(1.6); /* Show when checked */
+}

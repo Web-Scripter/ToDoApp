@@ -2,20 +2,28 @@ import React from 'react'
 import Grid from './Grid'
 import CircleCheck from './CircleCheck'
 import { Link } from 'react-router-dom'
-const Navbar = () => {
+const Navbar = ({tasks}) => {
+  const months = [
+    'January', 'February', 'March', 'April',
+    'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'
+  ];
+  const date=new Date()
+  const TodayDate=date.getDate()
+  const month=date.getMonth()
   return (
     <div className='flex flex-col  py-3 px-8 text-white gap-12  w-full'>
         <div className='font-medium flex justify-between items-center'>
             
             <Link to='/activity'> <Grid/></Link>
-            <div>5 Feb</div>
-            <CircleCheck/>
+            <div>{TodayDate} {months[month].slice(0,3)}</div>
+           <Link to='/completed'> <CircleCheck/></Link>
         </div>
         <div className='flex justify-between w-full items-center'>
 
       <div className='flex flex-col items-center'>
         <h2 className='text-2xl leading-tight tracking-wide  font-mono'>Today</h2>
-        <span className='text-xs '>6 Tasks</span>
+        <span className='text-xs '>{tasks.length} Tasks</span>
       </div>
       <div>
 

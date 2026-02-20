@@ -8,31 +8,31 @@ const ActivityData = [
         id: 1,
         svg:LightBulb,
         heading: "Idea",
-        tasks: 12
+        tasks: 0
     },
     {
         id: 2,
         svg:Food,
         heading: "Food",
-        tasks: 9
+        tasks: 0
     },
     {
         id: 3,
         svg:Work,
         heading: "Work",
-        tasks: 10
+        tasks: 0
     },
     {
         id: 4,
         svg:Sport,
         heading: "Sport",
-        tasks: 8
+        tasks: 0
     },
     {
         id: 5,
         svg:MusicImg,
         heading: "Music",
-        tasks: 4
+        tasks: 0
     }
 ]
 

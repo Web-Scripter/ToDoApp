@@ -1,4 +1,3 @@
-import React from 'react'
 import { Grid2x2 } from 'lucide-react'
 const Grid= () => {
   return (

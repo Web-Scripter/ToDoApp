@@ -2,15 +2,18 @@ import ReturnArrow from './ReturnArrow'
 import CircleCheck from './CircleCheck'
 import { Sparkle } from 'lucide-react'
 import Calender from './Calender'
-import LightBulb from './LightBulb'
+import Idea from './Idea'
+import Food from './Food'
+import Work from './Work'
+import Sport from './Sport'
+import Music from './Music'
 import { ChevronDown } from 'lucide-react'
 import InputArea from './InputArea'
 import CreateTaskBtn from './CreateTaskBtn'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import gsap from 'gsap'
-import ActivityData from '../activityData'
 import OptionItem from './OptionItem'
-const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
+const Create = ({taskNumbers,setTaskNumbers, tasks, setTasks,selectedOption,setSelectedOption }) => {
   const modalRef = useRef(null)
   const gridRef=useRef(null)
   const currentDateRef=useRef(null)
@@ -19,6 +22,8 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
   const [modalToggle, setModalToggle] = useState(false)
   const [btnText, setBtnText] = useState('Create Task')
   const [creationText, setCreationText] = useState('')
+  const iconMap = { Idea, Food, Work, Sport, Music }
+  let cpyTaskNums={...taskNumbers}
   const months = [
     'January', 'February', 'March', 'April',
     'May', 'June', 'July', 'August',
@@ -62,6 +67,7 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
   function createTask() {
     let taskTitle = title;
     let taskDesc = desc;
+    let cpyTaskNums={...taskNumbers}
     let dateScheduled=selectedDate;
     let day=weekdays[colPosition]
     // console.log(day)
@@ -69,8 +75,11 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
     setBtnText('Task Created ')
     setCreationText(<><Sparkle fill='#dadada' size={20} /><Sparkle fill='#dadada' size={24} /></>)
     let task = { heading: taskTitle, description: taskDesc ,dateSelected:dateScheduled,dayName:day,deleted:false,checked:false,activity:selectedOption};
-    let activityToUpdate=ActivityData.find(elem=>elem.heading==selectedOption)
-    activityToUpdate.tasks++;
+    //update taskCount-->
+    // let activityToUpdate=Object.keys(cpyTaskNums).find(key=>key==selectedOption)
+    cpyTaskNums[selectedOption]++
+    setTaskNumbers(cpyTaskNums)
+    //update task arr
     let cpyTasks = [...tasks];
     cpyTasks.push(task);
     setTasks(cpyTasks);
@@ -82,6 +91,7 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
       setCreationText('');
     }, 1500);
   }
+  
   useEffect(() => {
     if (!modalRef.current) return
 
@@ -123,7 +133,7 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
             <div className='cursor-pointer flex justify-between shadow-lg bg-gray-200 py-5 px-4 items-center rounded-xl'>
 
               <div className='flex gap-4 items-center'>
-                <LightBulb />
+                <Idea />
                 <h3 className='text-2xl'>{selectedOption}</h3>
               </div>
               <ChevronDown size={32} color="#7f36dc" />
@@ -131,9 +141,11 @@ const Create = ({ tasks, setTasks,selectedOption,setSelectedOption }) => {
 
             <div id='customModalDiv' ref={modalRef} className=' hidden flex-col gap-1.5 bg-white/90 backdrop-blur-md border border-gray-200  rounded-xl  z-20 opacity-0  absolute w-full shadow-[0_10px_30px_rgba(0,0,0,0.12)] self-center top-full mt-2 max-h-[27vh]  overflow-auto'>
 
-              {ActivityData.map((elem, idx) => (
-                <OptionItem setSelectedOption={setSelectedOption} key={idx} elem={elem} />
-              ))}
+              {Object.entries(cpyTaskNums).map(([taskHeading,value],idx) => {
+                const Icon = iconMap[taskHeading]
+                return(
+                <OptionItem Icon={Icon} setSelectedOption={setSelectedOption} key={idx} heading={taskHeading} value={value} />
+              )})}
 
             </div>
 

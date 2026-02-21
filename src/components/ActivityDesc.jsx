@@ -1,4 +1,3 @@
-import React from 'react'
 
 const ActivityDesc = ({heading,tasks}) => {
   return (

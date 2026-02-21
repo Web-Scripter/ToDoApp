@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react'
-import React, { useState } from 'react'
+import  { useState } from 'react'
 
 const CenterBottomLeft = ({tasks,taskContainer,handleTaskDiscard,handleCompletion}) => {
   const [displayTrash, setDisplayTrash] = useState(false)

@@ -1,12 +1,10 @@
-import React from 'react'
 import CircleCheck from './CircleCheck'
-import CenterTop from './CenterTop'
 import ReturnArrow from './ReturnArrow'
 import ActivityHeader from './ActivityHeader'
 import ActivityList from './ActivityList'
 import PlusIcon from './PlusIcon'
 import { Link } from 'react-router-dom'
-const Activity = ({handleDescDisplay,setSelectedActivity,selectedActivity}) => {
+const Activity = ({taskNumbers, setTaskNumbers,handleDescDisplay,setSelectedActivity,selectedActivity}) => {
   return (
     <div className='flex flex-col relative bg-white py-2 px-5 text-black gap-4 h-screen   w-full'>
 
@@ -16,9 +14,9 @@ const Activity = ({handleDescDisplay,setSelectedActivity,selectedActivity}) => {
             <Link to='/completed'> <CircleCheck/></Link>
         </div>
         <div className='flex flex-col gap-4 py-3 overflow-auto items-center bg-white text-black h-full '>
-        <CenterTop/>
+        
         <ActivityHeader/>
-        <ActivityList selectedActivity={selectedActivity} setSelectedActivity={setSelectedActivity} handleDescDisplay={handleDescDisplay}/>
+        <ActivityList taskNumbers={taskNumbers} setTaskNumbers={setTaskNumbers} selectedActivity={selectedActivity} setSelectedActivity={setSelectedActivity} handleDescDisplay={handleDescDisplay}/>
         </div>
         <Link to='/create'><PlusIcon/></Link>
     </div>

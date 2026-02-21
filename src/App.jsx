@@ -1,5 +1,3 @@
-import Navbar from './components/Navbar'
-import Center from './components/Center'
 import Activity from './components/Activity'
 import Create from './components/Create'
 import { Route, Routes } from 'react-router-dom'
@@ -7,7 +5,6 @@ import Home from './components/Home'
 import { useEffect, useRef, useState } from 'react'
 import CompletedPage from './components/CompletedPage'
 import DescriptiveDisplay from './components/DescriptiveDisplay'
-import ActivityData from './activityData'
 
 const App = () => {
   const taskContainer = useRef(null)
@@ -16,14 +13,17 @@ const App = () => {
   const [checkedOptions, setCheckedOptions] = useState([[...tasks].forEach(task => task.checked)])
   const [selectedOption, setSelectedOption] = useState('Idea')
   const [selectedActivity, setSelectedActivity] = useState(null)
-
+  const [taskNumbers, setTaskNumbers] = useState({'Idea':0,'Food':0,'Work':0,'Sport':0,'Music':0})  
   //handle task deletion
   function handleTaskDiscard(idx) {
     let cpyTasks = [...tasks]
+    let cpyTaskNums={...taskNumbers}
     const deleteElemIndex = idx;
     cpyTasks[deleteElemIndex].deleted = true
+    cpyTaskNums[cpyTasks[deleteElemIndex].activity]>0?cpyTaskNums[cpyTasks[deleteElemIndex].activity]--:0
     cpyTasks = cpyTasks.filter(task => task.deleted != true)
     setTasks(cpyTasks);
+    setTaskNumbers(cpyTaskNums)
   }
   function handleCompletion(e, idx) {
     console.log(e.target)
@@ -42,31 +42,36 @@ const App = () => {
   }
   function handleDescDisplay(elem){
     console.log(elem)
-    setSelectedActivity(elem.heading)
+    
   }
   useEffect(() => {
     let myTasks = JSON.parse(localStorage.getItem('myTasks')) || []
     let myCompletedTasks = JSON.parse(localStorage.getItem('myCompletedTasks')) || []
+    let getTaskNumbers=JSON.parse(localStorage.getItem('taskNumbersData')) || {'Idea':0,'Food':0,'Work':0,'Sport':0,'Music':0}
     if (myTasks === null) localStorage.setItem('myTasks', JSON.stringify([]));
     setTasks(myTasks);
     if (myCompletedTasks === null) localStorage.setItem('myCompletedTasks', JSON.stringify([]));
     setCompletedTasks(myCompletedTasks)
+    if (getTaskNumbers === null) localStorage.setItem('taskNumbersData', JSON.stringify({'Idea':0,'Food':0,'Work':0,'Sport':0,'Music':0}));
+    setTaskNumbers(getTaskNumbers)
   }, [])
 
   useEffect(() => {
     let cpyTasks = [...tasks]
     let cpyCompTasks = [...completedTasks]
+    let cpyTaskNums={...taskNumbers}
     localStorage.setItem('myTasks', JSON.stringify(cpyTasks));
     localStorage.setItem('myCompletedTasks', JSON.stringify(cpyCompTasks));
-  }, [tasks, completedTasks])
+    localStorage.setItem('taskNumbersData', JSON.stringify(cpyTaskNums));
+  }, [tasks, completedTasks,taskNumbers])
 
   return (
     <div className='bg-purple-500 h-screen flex flex-col relative'>
 
       <Routes>
-        <Route path='/' element={<Home tasks={tasks} taskContainer={taskContainer} handleTaskDiscard={handleTaskDiscard} handleCompletion={handleCompletion} />} />
-        <Route path='/activity' element={<Activity selectedActivity={selectedActivity} setSelectedActivity={setSelectedActivity} handleDescDisplay={handleDescDisplay} />} />
-        <Route path='/create' element={<Create setSelectedOption={setSelectedOption} selectedOption={selectedOption} tasks={tasks} setTasks={setTasks} />} />
+        <Route path='/' element={<Home  tasks={tasks} taskContainer={taskContainer} handleTaskDiscard={handleTaskDiscard} handleCompletion={handleCompletion} />} />
+        <Route path='/activity' element={<Activity taskNumbers={taskNumbers} setTaskNumbers={setTaskNumbers} selectedActivity={selectedActivity} setSelectedActivity={setSelectedActivity} handleDescDisplay={handleDescDisplay} />} />
+        <Route path='/create' element={<Create  taskNumbers={taskNumbers} setTaskNumbers={setTaskNumbers} setSelectedOption={setSelectedOption} selectedOption={selectedOption} tasks={tasks} setTasks={setTasks} />} />
         <Route path='/completed' element={<CompletedPage completedTasks={completedTasks} />} />
         <Route path='/descPage' element={<DescriptiveDisplay selectedActivity={selectedActivity} tasks={tasks}/>}/>
       </Routes>

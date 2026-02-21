@@ -1,4 +1,3 @@
-import React from 'react'
 import Grid from './Grid'
 import CircleCheck from './CircleCheck'
 import { Link } from 'react-router-dom'

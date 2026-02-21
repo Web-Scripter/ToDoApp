@@ -1,4 +1,3 @@
-import React from 'react'
 import { Hamburger } from 'lucide-react'
 const Food = () => {
   return (

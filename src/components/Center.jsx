@@ -1,7 +1,5 @@
-import React from 'react'
 import CenterTop from './CenterTop'
 import CenterBottomLeft from './CenterBottomLeft'
-import CenterBottomRight from './CenterBottomRight'
 
 const Center = ({tasks,taskContainer,handleTaskDiscard,handleCompletion}) => {
   return (

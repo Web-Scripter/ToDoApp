@@ -1,10 +1,10 @@
 import { MoveLeft } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import {  useNavigate } from 'react-router-dom'
 
 const ReturnArrow = () => {
   const navigate=useNavigate(null)
   return (
-    <div>
+    <div className='cursor-pointer'>
       <MoveLeft onClick={()=>navigate(-1)} />
     </div>
   )

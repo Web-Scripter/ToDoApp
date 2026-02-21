@@ -1,4 +1,3 @@
-import React from 'react'
 import ReturnArrow from './ReturnArrow'
 
 const DescriptiveDisplay = ({selectedActivity,tasks}) => {

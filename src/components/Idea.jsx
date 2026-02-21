@@ -1,6 +1,5 @@
-import React from 'react'
 
-const LightBulb = () => {
+const Idea = () => {
   return (
     <div >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="42" height="42" color="#7f36dc" fill="none" stroke="#7f36dc" stroke-width="1.75" stroke-linecap="round">
@@ -16,4 +15,4 @@ const LightBulb = () => {
   )
 }
 
-export default LightBulb
+export default Idea

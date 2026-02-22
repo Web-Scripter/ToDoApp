@@ -29,16 +29,18 @@ const App = () => {
     console.log(e.target)
     let cpyCompTasks = [...completedTasks]
     let cpyTasks = [...tasks]
+    let cpyTaskNums={...taskNumbers}
     let updatedOptions = [...checkedOptions]
     cpyTasks[idx].checked = !cpyTasks[idx].checked
     cpyTasks[idx].checked?cpyCompTasks.push(cpyTasks[idx]):null
+    cpyTaskNums[cpyTasks[idx].activity]>0?cpyTaskNums[cpyTasks[idx].activity]--:0;
     setTimeout(() => {
       cpyTasks = cpyTasks.filter(task => task.checked != true)
       setTasks(cpyTasks);
     }, 500);
     setCheckedOptions(updatedOptions);
     setCompletedTasks(cpyCompTasks);
-
+    setTaskNumbers(cpyTaskNums);
   }
   function handleDescDisplay(elem){
     console.log(elem)

@@ -7,7 +7,7 @@ const CenterTop = ({tasks}) => {
   return (
     <div className='flex gap-3 items-center justify-start overflow-x-auto overflow-y-hidden max-w-[80vw]'>
       {uniqueDates.map(([date, dayName]) => (
-  <div key={date} className="bg-purple-500 text-white py-2 px-5 rounded">
+  <div key={date} className="bg-[#7f36dc] text-white py-2 px-5 rounded">
     <h2 className="text-xl">{date}</h2>
     <span className="text-xs text-gray-100">{dayName}</span>
   </div>

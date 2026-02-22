@@ -26,7 +26,7 @@ const Navbar = ({tasks}) => {
       </div>
       <div>
 
-     <Link to='/create'> <button className='text-purple-600 py-1 font-mono text-m px-3 bg-white rounded cursor-pointer'>Add New</button></Link>
+     <Link to='/create'> <button className='text-[#7f36dc] py-1 font-mono text-m px-3 bg-white rounded cursor-pointer'>Add New</button></Link>
       </div>
         </div>
     </div>
